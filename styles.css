@@ -174,10 +174,6 @@ body.modal-open{overflow:hidden}
   font-style:italic;
   font-display:swap;
 }
-.visually-hidden{
-  position:absolute;width:1px;height:1px;overflow:hidden;
-  clip-path:inset(50%);white-space:nowrap;
-}
 .hero-motion{opacity:0;pointer-events:none;transition:opacity .4s}
 .hero-motion.has-frame{opacity:1}
 .hero-shade{
@@ -219,28 +215,7 @@ body.modal-open{overflow:hidden}
 }
 .cafe-address .ico{width:17px;height:17px}
 .cafe-feature{margin:0}
-.cafe-screen{
-  isolation:isolate;position:relative;overflow:hidden;background:#372c23;
-  border-radius:6px;aspect-ratio:16/9;
-}
-.cafe-screen video{display:block;width:100%;height:100%;object-fit:contain}
-.cafe-screen:has(.film-launch:not([hidden]))::after{
-  content:"";position:absolute;inset:50% 0 0;pointer-events:none;
-  background:linear-gradient(0deg,#201a139a,transparent);
-}
-.film-launch{
-  position:absolute;z-index:1;bottom:18px;left:18px;display:flex;gap:10px;
-  align-items:center;background:#fcf4e5;color:#35261a;border:0;border-radius:999px;
-  padding:7px 17px 7px 7px;box-shadow:0 2px 18px #22120924;text-align:left;
-  font:700 .94rem/1.12 Inter,Arial,sans-serif;
-}
-.film-launch small{display:block;margin-top:3px;font:400 .76rem/1.1 Inter,Arial,sans-serif}
-.film-play{
-  display:grid;place-items:center;width:40px;height:40px;border:1px solid #977a55;
-  border-radius:50%;
-}
-.film-play .ico{width:20px;height:20px;transform:translateX(1px)}
-.film-launch:hover{background:white}
+.cafe-photo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .cafe-feature figcaption{
   display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   margin-top:10px;color:#695443;font-size:.8rem;line-height:1.45;
@@ -262,12 +237,10 @@ body.modal-open{overflow:hidden}
   .cafe h2{font-size:clamp(2.9rem,9vw,4.1rem);margin:12px 0 16px}
   .cafe h2 em{display:inline}
   .cafe-address{margin-top:16px}
-  .cafe-screen .film-launch{bottom:12px;left:12px}
 }
 @media(max-width:650px){
   .hero-shade{background:linear-gradient(90deg,#071b127b,transparent 74%),linear-gradient(0deg,#071a10 0%,#071a10 17%,rgba(7,26,16,.78) 38%,rgba(7,26,16,.08) 75%)}
   .motion-toggle{top:14px;right:var(--pad);bottom:auto;width:36px;height:36px;min-height:36px;justify-content:center;padding:0}
   .motion-toggle span{display:none}
   .hero-label{max-width:calc(100% - 42px)}
-  .film-play{width:33px;height:33px}
 }

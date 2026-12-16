@@ -236,28 +236,4 @@ function setupHeroMotion() {
   }
 }
 
-function setupCafeFilm() {
-  const video = document.querySelector('#cafe-film');
-  const launch = document.querySelector('.film-launch');
-  if (!video.canPlayType('video/mp4')) return;
-  video.controls = false;
-  launch.hidden = false;
-  launch.addEventListener('click', async () => {
-    video.controls = true;
-    try {
-      if (video.ended) video.currentTime = 0;
-      await video.play();
-      launch.hidden = true;
-      video.focus({preventScroll: true});
-    } catch {
-      launch.hidden = true;
-    }
-  });
-  video.addEventListener('ended', () => {
-    video.controls = false;
-    launch.hidden = false;
-    if (document.activeElement === video) launch.focus({preventScroll: true});
-  });
-}
 setupHeroMotion();
-setupCafeFilm();
