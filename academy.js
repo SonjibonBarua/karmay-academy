@@ -14,8 +14,8 @@ const facilities = {
     description: 'Shared tables, a digital display and a conversation corner give learners room to practise speaking with a partner.',
   },
   cafe: {
-    name: 'Family café',
-    description: 'A café with comfortable seating where parents can wait during a session and families can meet afterwards.',
+    name: 'Public café',
+    description: 'A neighbourhood café planned for anyone who wants a coffee, a comfortable seat or time with friends. Walk-in visitors will be welcome.',
   },
 };
 
@@ -81,6 +81,7 @@ function selectFacility(key) {
   image.alt = 'Concept rendering of the planned ' + facility.name.toLowerCase() + '.';
   document.querySelector('#facility-name').textContent = facility.name;
   document.querySelector('#facility-caption').textContent = facility.description;
+  document.querySelector('#facility-cafe-link').hidden = key !== 'cafe';
   document.querySelectorAll('.facility-list [data-facility]').forEach((link) => {
     if (link.dataset.facility === key) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
@@ -92,7 +93,7 @@ function openProgramme(key, trigger) {
   if (!dialog.open) previousFocus = trigger || document.activeElement;
   document.querySelector('#dialog-title').textContent = programme.name;
   document.querySelector('#dialog-copy').textContent = programme.description;
-  document.querySelector('#dialog-image').src = 'assets/' + key + '.webp';
+  document.querySelector('#dialog-image').src = document.querySelector('#programme-' + key + ' img').src;
   const focus = document.querySelector('#dialog-focus');
   focus.replaceChildren(...programme.focus.map((item) => {
     const li = document.createElement('li');
@@ -178,3 +179,85 @@ dialog.addEventListener('click', (event) => {
 });
 window.addEventListener('hashchange', () => showRoute());
 showRoute(true);
+
+function setupHeroMotion() {
+  const video = document.querySelector('#hero-motion');
+  const button = document.querySelector('#motion-toggle');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!video.canPlayType('video/mp4')) return;
+
+  let enabled = !preference.matches && !navigator.connection?.saveData;
+  let inView = false;
+  button.hidden = false;
+  function updateControl(playing) {
+    const action = playing ? 'Pause' : 'Play';
+    button.setAttribute('aria-label', action + ' background motion');
+    button.querySelector('span').textContent = action + ' motion';
+    button.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
+  }
+  function syncPlayback() {
+    if (!enabled || !inView || document.hidden) {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = video.dataset.file;
+    video.play().catch((error) => {
+      if (error.name !== 'AbortError') updateControl(false);
+    });
+  }
+  video.addEventListener('playing', () => {
+    video.classList.add('has-frame');
+    updateControl(true);
+  });
+  video.addEventListener('pause', () => updateControl(false));
+  video.addEventListener('error', () => {
+    button.hidden = true;
+    video.classList.remove('has-frame');
+  });
+  button.addEventListener('click', () => {
+    enabled = video.paused;
+    inView = true;
+    syncPlayback();
+  });
+  preference.addEventListener('change', () => {
+    enabled = !preference.matches && !navigator.connection?.saveData;
+    if (!enabled) video.classList.remove('has-frame');
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncPlayback();
+    }).observe(document.querySelector('.hero'));
+  } else {
+    inView = true;
+    syncPlayback();
+  }
+}
+
+function setupCafeFilm() {
+  const video = document.querySelector('#cafe-film');
+  const launch = document.querySelector('.film-launch');
+  if (!video.canPlayType('video/mp4')) return;
+  video.controls = false;
+  launch.hidden = false;
+  launch.addEventListener('click', async () => {
+    video.controls = true;
+    try {
+      if (video.ended) video.currentTime = 0;
+      await video.play();
+      launch.hidden = true;
+      video.focus({preventScroll: true});
+    } catch {
+      launch.hidden = true;
+    }
+  });
+  video.addEventListener('ended', () => {
+    video.controls = false;
+    launch.hidden = false;
+    if (document.activeElement === video) launch.focus({preventScroll: true});
+  });
+}
+setupHeroMotion();
+setupCafeFilm();
