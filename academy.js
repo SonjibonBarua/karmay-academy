@@ -19,31 +19,11 @@ const facilities = {
   },
 };
 
-const programmes = {
-  football: {
-    name: 'Football',
-    description: 'Find your feet on the pitch. The planned football sessions bring individual ball work into team drills and small-sided games.',
-    focus: ['First touch and close control', 'Passing, movement and communication', 'Putting skills into play on the turf'],
-  },
-  running: {
-    name: 'Athletics',
-    description: 'Get to know your stride. The running programme is designed around technique and confidence, from a first warm-up to running a full lap.',
-    focus: ['Warm-ups and running form', 'Sprint starts and acceleration', 'Pacing and endurance on the circuit'],
-  },
-  languages: {
-    name: 'World languages',
-    description: 'Practise a language by using it. Learners will listen, speak and work together in an interactive classroom built around everyday conversation.',
-    focus: ['Pair and small-group conversation', 'Listening and interactive activities', 'Cultural exchange with visiting instructors'],
-  },
-};
-
-const dialog = document.querySelector('#programme-dialog');
-const closeButton = dialog.querySelector('.dialog-close');
 const facilitySection = document.querySelector('#facilities');
 const filters = document.querySelector('.filters');
 const mobileToggle = document.querySelector('.mobile-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
-let previousFocus = null;
+
 
 function setMenu(open) {
   mobileNav.hidden = !open;
@@ -88,97 +68,15 @@ function selectFacility(key) {
   });
 }
 
-function openProgramme(key, trigger) {
-  const programme = programmes[key];
-  if (!dialog.open) previousFocus = trigger || document.activeElement;
-  document.querySelector('#dialog-title').textContent = programme.name;
-  document.querySelector('#dialog-copy').textContent = programme.description;
-  document.querySelector('#dialog-image').src = document.querySelector('#programme-' + key + ' img').src;
-  const focus = document.querySelector('#dialog-focus');
-  focus.replaceChildren(...programme.focus.map((item) => {
-    const li = document.createElement('li');
-    li.textContent = item;
-    return li;
-  }));
-  const facilityLink = document.querySelector('#dialog-facility');
-  facilityLink.href = '#facility-' + key;
-  facilityLink.dataset.facility = key;
-  if (!dialog.open) dialog.showModal();
-  document.body.classList.add('modal-open');
-  closeButton.focus({preventScroll: true});
+function showRoute() {
+  const legacy = {'#programme-football':'football','#programme-running':'athletics','#programme-languages':'language','#programme-martial-arts':'martial-arts'};
+  if (Object.hasOwn(legacy,location.hash)) { location.replace(legacy[location.hash]+'.html'); return; }
+  if (!location.hash.startsWith('#facility-')) return;
+  const key = location.hash.slice(10);
+  if (Object.hasOwn(facilities,key)) { selectFacility(key); facilitySection.scrollIntoView(); }
 }
-
-function closeProgramme() {
-  if (dialog.open) dialog.close();
-  document.body.classList.remove('modal-open');
-}
-
-function dismissProgramme() {
-  if (history.state?.programme) history.back();
-  else {
-    history.replaceState(null, '', '#programmes');
-    closeProgramme();
-    document.querySelector('#programmes').scrollIntoView();
-  }
-}
-
-function showRoute(isInitial = false) {
-  const route = location.hash.slice(1);
-  const programme = route.startsWith('programme-') && route.slice(10);
-  if (programme && Object.hasOwn(programmes, programme)) {
-    openProgramme(programme);
-    return;
-  }
-  closeProgramme();
-  const facility = route.startsWith('facility-') && route.slice(9);
-  if (facility && Object.hasOwn(facilities, facility)) {
-    selectFacility(facility);
-    if (isInitial || !history.state?.stayInGallery) facilitySection.scrollIntoView();
-  }
-}
-
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('[data-open], [data-programme], [data-facility]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-  const programme = link.dataset.open || link.dataset.programme;
-  const facility = link.dataset.facility;
-  event.preventDefault();
-  if (programme) {
-    const hash = '#programme-' + programme;
-    if (location.hash !== hash) history.pushState({programme: true}, '', hash);
-    openProgramme(programme, link);
-  } else if (facility) {
-    const fromDialog = dialog.open;
-    const stayInGallery = Boolean(link.closest('.facility-list'));
-    closeProgramme();
-    const hash = '#facility-' + facility;
-    if (fromDialog) history.replaceState(null, '', hash);
-    else if (location.hash !== hash) history.pushState({stayInGallery}, '', hash);
-    selectFacility(facility);
-    if (!stayInGallery) {
-      facilitySection.scrollIntoView();
-      document.querySelector('.facility-list [aria-current="true"]').focus({preventScroll: true});
-    }
-  }
-});
-
-dialog.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  dismissProgramme();
-});
-dialog.addEventListener('close', () => {
-  document.body.classList.remove('modal-open');
-  if (location.hash.startsWith('#facility-')) return;
-  if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({preventScroll: true});
-});
-closeButton.addEventListener('click', dismissProgramme);
-dialog.addEventListener('click', (event) => {
-  if (event.target !== dialog) return;
-  const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dismissProgramme();
-});
-window.addEventListener('hashchange', () => showRoute());
-showRoute(true);
+window.addEventListener('hashchange',showRoute);
+showRoute();
 
 function setupHeroMotion() {
   const video = document.querySelector('#hero-motion');
@@ -186,7 +84,7 @@ function setupHeroMotion() {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!video.canPlayType('video/mp4')) return;
 
-  let enabled = !preference.matches && !navigator.connection?.saveData;
+  let enabled = false;
   let inView = false;
   button.hidden = false;
   function updateControl(playing) {
@@ -209,7 +107,7 @@ function setupHeroMotion() {
     video.classList.add('has-frame');
     updateControl(true);
   });
-  video.addEventListener('pause', () => updateControl(false));
+  video.addEventListener('pause', () => { video.classList.remove('has-frame'); updateControl(false); });
   video.addEventListener('error', () => {
     button.hidden = true;
     video.classList.remove('has-frame');
@@ -220,8 +118,8 @@ function setupHeroMotion() {
     syncPlayback();
   });
   preference.addEventListener('change', () => {
-    enabled = !preference.matches && !navigator.connection?.saveData;
-    if (!enabled) video.classList.remove('has-frame');
+    enabled = false;
+    video.classList.remove('has-frame');
     syncPlayback();
   });
   document.addEventListener('visibilitychange', syncPlayback);

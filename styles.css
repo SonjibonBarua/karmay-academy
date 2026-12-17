@@ -79,8 +79,8 @@ h2 em{font-style:italic}
 .program{min-width:0}
 .program-opener{background:transparent;text-align:left;border:0;padding:0;width:100%;display:block}
 .program-visual{position:relative;display:block;overflow:hidden;border-radius:7px;aspect-ratio:1.57;background:#d8dfd3}
-.program-visual img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.program-opener:hover .program-visual img{transform:scale(1.045)}
+.program-visual img{width:100%;height:100%;object-fit:cover}
+
 #programme-languages img{object-position:50% 55%}
 .pill{position:absolute;top:14px;left:14px;background:rgba(248,250,240,.95);color:#1d2a20;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:30px;font-weight:700;font-size:.75rem}
 .pill .ico{width:14px;height:14px}
