@@ -58,7 +58,7 @@ function selectFacility(key) {
   const facility = facilities[key];
   const image = document.querySelector('#facility-image');
   image.src = 'assets/' + key + '.webp';
-  image.alt = 'Concept rendering of the planned ' + facility.name.toLowerCase() + '.';
+  image.alt = 'Planned ' + facility.name.toLowerCase() + '.';
   document.querySelector('#facility-name').textContent = facility.name;
   document.querySelector('#facility-caption').textContent = facility.description;
   document.querySelector('#facility-cafe-link').hidden = key !== 'cafe';

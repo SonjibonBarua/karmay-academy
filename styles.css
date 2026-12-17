@@ -39,7 +39,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}
 .hero-art{object-fit:cover;object-position:center 6%}
 .hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(4,21,14,.85) 0%,rgba(4,21,14,.58) 30%,transparent 64%),linear-gradient(0deg,rgba(4,21,14,.4),transparent 19%)}
 .hero-inner{padding-block:clamp(2.5rem,3.65vw,4.25rem) clamp(2.9rem,3.9vw,4.5rem)}
-.hero-label,.kicker,.photo-location,.concept-label,.footer-label{font-size:.78rem;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.hero-label,.kicker,.photo-location,.footer-label{font-size:.78rem;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.13em}
 .hero-label,.kicker{display:flex;align-items:center;gap:11px;margin:0}
 .hero-label{color:#e1eddf}
 .stripes{display:inline-flex;gap:3px;transform:skewX(-21deg)}
@@ -107,7 +107,6 @@ h2 em{font-style:italic}
 .facility-preview>img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;z-index:-2}
 .facility-preview:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(4,14,9,.14) 47%,rgba(4,14,9,.94) 100%)}
 .facility-preview figcaption{position:absolute;bottom:0;left:0;right:0;padding:clamp(20px,2.4vw,40px);display:flex;align-items:flex-start;flex-direction:column}
-.concept-label{font-size:.73rem;color:var(--lime);letter-spacing:.12em}
 .facility-preview h3{font:700 clamp(2.1rem,3vw,3rem)/1 Barlow,'Arial Narrow',sans-serif;margin:6px 0}
 .facility-preview p{margin:0;max-width:550px;line-height:1.45}
 .academy-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(36px,9vw,145px)}
@@ -221,11 +220,8 @@ body.modal-open{overflow:hidden}
   margin-top:10px;color:#695443;font-size:.8rem;line-height:1.45;
 }
 .cafe-feature figcaption span:first-child{font-weight:700;color:#413526}
-#facility-cafe-link,.academy-questions p a,.credits a{text-decoration:underline;text-underline-offset:3px}
+#facility-cafe-link,.academy-questions p a{text-decoration:underline;text-underline-offset:3px}
 #facility-cafe-link{margin-top:8px;color:var(--lime);font-weight:700}
-.credits{max-width:760px;color:#c4d3c5;font-size:.82rem;margin-top:13px;}
-.credits summary{cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:4px}
-.credits p{margin:10px 0 0;line-height:1.65}
 @media(max-width:850px){
   .cafe-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.12fr);gap:22px}
   .cafe h2{font-size:clamp(3rem,6vw,4.6rem)}

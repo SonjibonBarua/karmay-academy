@@ -11,7 +11,7 @@
 .dept-strap{font:700 clamp(1.6rem,2.3vw,2.5rem)/1.06 Barlow,sans-serif;letter-spacing:-.015em;margin-bottom:.65rem}.dept-strap em{color:var(--accent)}
 .dept-intro{max-width:46ch;line-height:1.62;margin-bottom:1.35rem}
 .dept-figure{margin:0;position:relative}.dept-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.dept-figure figcaption{margin-top:7px;color:#d3dcd5;font-size:.8rem}
+
 .dept-actions{gap:.75rem}.outline{border:1px solid #c8d3c8;color:white}.outline:hover{background:#ffffff16}
 .focus-section,.fee-section,.intake{padding-block:clamp(3rem,6vw,6.5rem)}.focus-section h2,.fee-section h2{margin:12px 0 25px}
 .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,3rem)}
